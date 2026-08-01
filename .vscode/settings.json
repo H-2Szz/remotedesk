@@ -1,0 +1,12 @@
+{
+  "go.toolsEnvVars": {
+    "GOTOOLCHAIN": "local"
+  },
+  "go.testFlags": [
+    "-count=1"
+  ],
+  "files.exclude": {
+    ".tools": true,
+    ".cache": true
+  }
+}

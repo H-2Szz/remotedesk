@@ -1,0 +1,8 @@
+.tools/
+.cache/
+bin/
+dist/
+*.exe
+*.log
+.env
+config/*.local.*

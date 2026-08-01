@@ -1,0 +1,16 @@
+services:
+  remotedesk-server:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - remotedesk.env
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL

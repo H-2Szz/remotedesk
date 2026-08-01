@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RemoteDesk: test all",
+      "type": "process",
+      "command": "go",
+      "args": ["test", "-mod=readonly", "./..."],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "RemoteDesk: run local server",
+      "type": "process",
+      "command": "go",
+      "args": ["run", "./cmd/remotedesk-server"],
+      "isBackground": false,
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "RemoteDesk: build Windows client",
+      "type": "process",
+      "command": "go",
+      "args": ["build", "-mod=readonly", "-trimpath", "-ldflags", "-s -w -H=windowsgui", "-o", "bin/RemoteDesk-dev.exe", "./cmd/remotedesk"],
+      "group": "build",
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "RemoteDesk: build all releases",
+      "type": "process",
+      "command": "powershell",
+      "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "${workspaceFolder}\\scripts\\build.ps1"],
+      "group": "build",
+      "problemMatcher": "$go"
+    }
+  ]
+}

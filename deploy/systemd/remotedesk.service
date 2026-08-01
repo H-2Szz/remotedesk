@@ -1,0 +1,23 @@
+[Unit]
+Description=RemoteDesk signaling and TURN server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=remotedesk
+Group=remotedesk
+EnvironmentFile=/etc/remotedesk/remotedesk.env
+ExecStart=/opt/remotedesk/remotedesk-server
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target
